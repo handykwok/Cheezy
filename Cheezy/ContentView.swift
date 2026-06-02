@@ -1,24 +1,32 @@
 //
 //  ContentView.swift
-//  Cheezy
-//
-//  Created by Handy Handy on 02/06/26.
+//  Cheezy — navigation root (Flow A: Home → Make → Wrap → Roll → Result → History).
 //
 
 import SwiftUI
 
-struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
+enum Route: Hashable {
+    case make, wrap, roll
+    case result(RunRecord)
+    case history
 }
 
-#Preview {
-    ContentView()
+struct ContentView: View {
+    @State private var path: [Route] = []
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            HomeView(path: $path)
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .make:          MakeView(path: $path)
+                    case .wrap:          WrapView(path: $path)
+                    case .roll:          RollView(path: $path)
+                    case .result(let r): ResultView(record: r, path: $path)
+                    case .history:       HistoryView(path: $path)
+                    }
+                }
+        }
+        .tint(.crInk)
+    }
 }

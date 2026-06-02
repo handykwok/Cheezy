@@ -2,16 +2,15 @@
 //  CheezyApp.swift
 //  Cheezy
 //
-//  Created by Handy Handy on 02/06/26.
-//
 
 import SwiftUI
 
 @main
 struct CheezyApp: App {
+    @State private var store = GameStore()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView().environment(store)
         }
     }
 }
