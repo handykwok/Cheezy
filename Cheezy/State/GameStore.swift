@@ -11,7 +11,9 @@ final class GameStore {
     var runs: [RunRecord] = []
     var cheese = Cheese()
 
-    private let key = "cheezy.runs.v1"
+    // v2: schema changed (cheese now has variety/eyes/accessory/aura; record gains
+    // topSpeed + grass + a CheeseStyle snapshot), so the key is bumped from v1.
+    private let key = "cheezy.runs.v2"
 
     init() { load() }
 
