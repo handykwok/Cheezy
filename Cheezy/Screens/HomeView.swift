@@ -20,8 +20,11 @@ struct HomeView: View {
                            startPoint: .top, endPoint: .bottom)
         } content: {
             ZStack {
-                decorations
-
+                if let ui = Art.image("hill-round") {
+                    Image(uiImage: ui).resizable().scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                        .offset(y: 30).opacity(0.95)
+                }
                 VStack(spacing: 0) {
                     Spacer().frame(height: 54)
                     VStack(spacing: 8) {
@@ -56,25 +59,6 @@ struct HomeView: View {
         .onDisappear { motion.stop() }
     }
 
-    private var decorations: some View {
-        ZStack {
-            SunView(size: 62)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                .padding(.trailing, 22).padding(.top, 70)
-            Cutout(name: "hill-round", width: 560)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                .offset(y: 30).opacity(0.95)
-            Cutout(name: "fall-boy", width: 76, sticker: true, rotation: 18)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .padding(.leading, 0).padding(.top, 150)
-                .offset(y: floaty ? -10 : 0)
-            Cutout(name: "run-woman-pink", width: 72, sticker: true, rotation: -4)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                .padding(.trailing, 6).padding(.bottom, 168)
-                .offset(y: floaty ? 8 : -2)
-        }
-        .allowsHitTesting(false)
-    }
 
     private var bottomStack: some View {
         VStack(spacing: 12) {
